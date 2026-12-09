@@ -97,7 +97,7 @@ The backend is reset around every `chromium` and `vlt` test, so each test create
 Shared helpers: `content.ts` (`createContent`), `login.ts`, `backend.ts` (setup through the REST API), `editor.ts` (steps in the edit form: block chooser, object browser, `save`) and `accessibility.ts` (`expectNoAccessibilityViolations`).
 Wait for the expected state (`expect.poll`, locator assertions) instead of fixed waits; tests must not be flaky.
 
-CI (`.github/workflows/main.yml`, `playwright.yml`) runs each project in its own jobs: Website, A11y (on the `a11y` compose profile) and VLT in three shards.
+CI (`.github/workflows/main.yml`, `playwright.yml`) runs each project in its own jobs: Website, A11y (on the `a11y` compose profile) and VLT in four shards.
 
 ## Editing Rules
 

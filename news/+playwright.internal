@@ -1,1 +1,1 @@
-Run the acceptance tests on Playwright only in CI: the website, its example content (a11y) and volto-light-theme's suite (in three shards). Remove the Cypress workflow. @sneridagh
+Run the acceptance tests on Playwright only in CI: the website, its example content (a11y) and volto-light-theme's suite (in four shards). Remove the Cypress workflow. @sneridagh
