@@ -72,37 +72,32 @@ make -C frontend lint
 
 ## Acceptance Tests
 
-There are two acceptance-test paths in this repo:
+Acceptance tests are Playwright tests. The repository has no Cypress tests anymore; do not add any.
 
-- Playwright: current and preferred for new acceptance coverage
-- Cypress: existing coverage kept for older tests and workflows
+`frontend/playwright.config.ts` has three projects. They run serially (`workers: 1`) because tests can conflict while creating and deleting content.
 
-Prefer Playwright for new acceptance coverage and when updating tests around active features.
-Extend Cypress only when there is a concrete reason the scenario cannot yet be covered in Playwright.
+- `chromium`: the website's own tests, under `frontend/acceptance/tests`. Backend: `kitconcept.website.testing.ROBOT_TESTING` (`make acceptance-backend-dev-start`).
+- `vlt`: volto-light-theme's Playwright suite, from the VLT checkout that mrs-developer makes in `frontend/packages/volto-light-theme`. Same backend as `chromium`. Every VLT test runs except the ones that check VLT's own design choices, which the website makes differently (`VLT_ONLY` in `frontend/playwright.config.ts`, each with the reason). VLT's `common/` tests are the contract every VLT distribution passes: fix a failure there in VLT, don't skip it here, and do not copy VLT tests into this repository.
+- `a11y`: accessibility of the website's example content (`frontend/acceptance/a11y`), for the blocks and content types that VLT's own accessibility tests do not cover. Backend: `kitconcept.website.testing.A11Y_TESTING` (`make acceptance-a11y-backend-dev-start`).
 
-Primary Playwright commands:
-
-```sh
-make ci-acceptance-playwright-test
-make acceptance-playwright-test
-pnpm --dir frontend test:acceptance
-pnpm --dir frontend test:acceptance:ui
-```
-
-Playwright tests live under `frontend/acceptance/tests`.
-They run through `frontend/playwright.config.ts` and are configured serially (`workers: 1`) because tests can conflict while creating and deleting content.
-Accessibility assertions use the `expectNoAccessibilityViolations` helper in `frontend/acceptance/tests/accessibility.ts`; there is no separate Playwright a11y command.
-
-Legacy Cypress commands:
+Commands (start the backend and `make acceptance-frontend-dev-start` first):
 
 ```sh
-make -C frontend acceptance-test
-make -C frontend ci-acceptance-test
-make -C frontend acceptance-a11y-test
-make -C frontend ci-acceptance-a11y-test
+make acceptance-test                       # chromium + vlt, Playwright UI mode
+make -C frontend ci-acceptance-test        # chromium + vlt, headless
+make acceptance-a11y-test                  # a11y, UI mode
+make -C frontend ci-acceptance-a11y-test   # a11y, headless
+pnpm --dir frontend exec playwright test --project vlt
 ```
 
-Use the Cypress path mainly to maintain or debug existing specs under `frontend/cypress/tests`.
+`FRONTEND_URL` sets the frontend URL (default `http://localhost:3000`), and `API_PATH` the backend URL the helpers use (default `http://127.0.0.1:55001/plone`).
+A test frontend needs both `RAZZLE_INTERNAL_API_PATH` (the backend) and `RAZZLE_API_PATH` (the public URL the tests open): without the latter, Volto guesses the public URL from each request's Host header, and links can render as external.
+
+The backend is reset around every `chromium` and `vlt` test, so each test creates the content it needs through the REST API.
+Shared helpers: `content.ts` (`createContent`), `login.ts`, `backend.ts` (setup through the REST API), `editor.ts` (steps in the edit form: block chooser, object browser, `save`) and `accessibility.ts` (`expectNoAccessibilityViolations`).
+Wait for the expected state (`expect.poll`, locator assertions) instead of fixed waits; tests must not be flaky.
+
+CI (`.github/workflows/main.yml`, `playwright.yml`) runs each project in its own jobs: Website, A11y (on the `a11y` compose profile) and VLT in four shards.
 
 ## Editing Rules
 

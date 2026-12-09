@@ -128,7 +128,7 @@ jobs:
             acceptance:
               - '.github/workflows/backend*'
               - '.github/workflows/frontend*'
-              - '.github/workflows/acceptance*'
+              - '.github/workflows/playwright*'
               - '.github/workflows/image-build*'
               - '.github/workflows/config*'
               - '.github/workflows/main*'

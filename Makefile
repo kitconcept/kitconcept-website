@@ -252,25 +252,21 @@ ci-containers-start: ## Start Acceptance containers
 ci-acceptance-test: ## Run Acceptance tests in ci mode
 	$(MAKE) -C "./frontend/" ci-acceptance-test
 
-###########################################
-# Playwright Acceptance Tests
-###########################################
+## A11y tests
+.PHONY: acceptance-a11y-backend-dev-start
+acceptance-a11y-backend-dev-start: ## Start a11y acceptance backend (example content)
+	$(MAKE) -C "./backend/" acceptance-a11y-backend-start
 
-.PHONY: acceptance-playwright-test
-acceptance-playwright-test: ## Start Playwright acceptance tests in interactive (UI) mode
-	@echo "Start Playwright acceptance tests in interactive mode"
-	$(MAKE) -C "./frontend/" acceptance-playwright-test
+.PHONY: acceptance-a11y-frontend-dev-start
+acceptance-a11y-frontend-dev-start: ## Start a11y acceptance frontend in dev mode
+	$(MAKE) -C "./frontend/" acceptance-a11y-frontend-dev-start
 
-.PHONY: ci-acceptance-playwright-test
-ci-acceptance-playwright-test: ## Run Playwright acceptance tests against the acceptance containers in CI mode
-	@echo "Run Playwright acceptance tests in CI mode"
-	$(MAKE) acceptance-containers-start
-	pnpm dlx wait-on --httpTimeout 20000 http-get://localhost:55001/plone http://localhost:3000
-	$(MAKE) -C "./frontend/" ci-acceptance-playwright-test
-	$(MAKE) acceptance-containers-stop
+.PHONY: acceptance-a11y-test
+acceptance-a11y-test: ## Open the a11y Playwright tests of the example content (UI mode)
+	$(MAKE) -C "./frontend/" acceptance-a11y-test
 
 .PHONY: ci-acceptance-a11y-test
-ci-acceptance-a11y-test: ## Run a11y cypress tests in headless mode for CI
+ci-acceptance-a11y-test: ## Run the a11y Playwright tests of the example content
 	$(MAKE) -C "./frontend/" ci-acceptance-a11y-test
 
 .PHONY: ci-test

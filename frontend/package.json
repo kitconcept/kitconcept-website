@@ -32,8 +32,9 @@
     "release-alpha": "pnpm --filter website release-alpha",
     "storybook": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto storybook dev -p 6006 -c $(pwd)/.storybook",
     "build-storybook": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build-storybook -c $(pwd)/.storybook",
-    "test:acceptance": "playwright test",
-    "test:acceptance:ui": "playwright test --ui"
+    "test:acceptance": "playwright test --project chromium --project vlt",
+    "test:acceptance:ui": "playwright test --project chromium --project vlt --ui",
+    "test:acceptance:a11y": "playwright test --project a11y"
   },
   "dependencies": {
     "@plone/volto": "workspace:*",
@@ -71,7 +72,6 @@
     "onlyBuiltDependencies": [
       "core-js",
       "core-js-pure",
-      "cypress",
       "es5-ext",
       "esbuild",
       "full-icu",

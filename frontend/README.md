@@ -108,8 +108,8 @@ start-backend-docker                 Starts a Docker-based backend for developin
 start-test-acceptance-frontend-dev   Start acceptance frontend in dev mode
 start-test-acceptance-frontend       Start acceptance frontend in prod mode
 start-test-acceptance-server         Start acceptance server
-test-acceptance                      Start Cypress in interactive mode
-test-acceptance-headless             Run cypress tests in headless mode for CI
+acceptance-test                      Start the Playwright acceptance tests in UI mode
+ci-acceptance-test                   Run the Playwright acceptance tests headless
 ```
 
 ### Development environment set up
@@ -166,27 +166,9 @@ Run unit tests.
 make test
 ```
 
-### Run Cypress tests
+### Run acceptance tests
 
-Run each of these steps in separate terminal sessions.
-
-In the first session, start the frontend in development mode.
-
-```shell
-make start-test-acceptance-frontend-dev
-```
-
-In the second session, start the backend acceptance server.
-
-```shell
-make start-test-acceptance-server
-```
-
-In the third session, start the Cypress interactive test runner.
-
-```shell
-make test-acceptance
-```
+The acceptance tests are Playwright tests. See `acceptance/README.md`.
 
 ## License
 

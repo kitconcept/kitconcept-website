@@ -78,76 +78,60 @@ jobs:
       contents: read
       packages: write
 
-  acceptance:
-    name: "Acceptance: ${{ matrix.name }}"
-    uses: ./.github/workflows/acceptance.yml
+  playwright:
+    name: "Acceptance Playwright: ${{ matrix.name }}"
+    uses: ./.github/workflows/playwright.yml
     if: ${{ needs.config.outputs.acceptance == 'true' }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - name: "Core Tests - Basic"
-            spec-pattern: 'core/basic/*.cy.{js,jsx,ts,tsx}'
-          - name: "Core Tests - Blocks"
-            spec-pattern: 'core/blocks/*.cy.{js,jsx,ts,tsx}'
-          - name: "Core Tests - Listings"
-            spec-pattern: 'core/blocks-listings/*.cy.{js,jsx,ts,tsx}'
-          - name: "Core Tests - Content"
-            spec-pattern: 'core/content/*.cy.{js,jsx,ts,tsx}'
-          - name: "Main Tests"
-            spec-pattern: 'main/**/*.cy.{js,jsx,ts,tsx}'
+          # The website's own tests.
+          - name: "Website"
+            project: chromium
+            shard: "1/1"
+            report-name: playwright-report
+          # The website's own example content, on the `a11y` backend.
+          - name: "A11y"
+            project: a11y
+            shard: "1/1"
+            test-profile: a11y
+            api-url: localhost:8080/plone
+            report-name: playwright-report-a11y
+          # VLT's own Playwright suite, run against the website.
+          - name: "VLT (1/4)"
+            project: vlt
+            shard: "1/4"
+            report-name: playwright-report-vlt-1
+          - name: "VLT (2/4)"
+            project: vlt
+            shard: "2/4"
+            report-name: playwright-report-vlt-2
+          - name: "VLT (3/4)"
+            project: vlt
+            shard: "3/4"
+            report-name: playwright-report-vlt-3
+          - name: "VLT (4/4)"
+            project: vlt
+            shard: "4/4"
+            report-name: playwright-report-vlt-4
     needs:
       - config
       - image-build
     with:
       base-tag: ${{ needs.config.outputs.base-tag }}
       node-version: ${{ needs.config.outputs.node-version }}
-      name: ${{ matrix.name }}
-      spec-pattern: ${{ matrix.spec-pattern }}
-
-  playwright-acceptance:
-    name: "Playwright Acceptance"
-    uses: ./.github/workflows/playwright.yml
-    if: ${{ needs.config.outputs.acceptance == 'true' }}
-    needs:
-      - config
-      - image-build
-    with:
-      node-version: ${{ needs.config.outputs.node-version }}
-      image-name-prefix: ${{ needs.config.outputs.image-name-prefix }}
-      image-tag: ${{ needs.config.outputs.base-tag }}
-
-  # @sneridagh 2026-06-01: Temporarily disable a11y tests until we have in place proper
-  # example/demo content in place.
-  # a11y:
-  #   name: "A11y: ${{ matrix.name }}"
-  #   uses: ./.github/workflows/acceptance.yml
-  #   if: ${{ needs.config.outputs.acceptance == 'true' }}
-  #   strategy:
-  #     fail-fast: false
-  #     matrix:
-  #       include:
-  #         - name: "Tests"
-  #           api-url: 'localhost:8080/plone'
-  #           spec-pattern: 'a11y/**/*.cy.{js,jsx,ts,tsx}'
-  #   needs:
-  #     - config
-  #     - image-build
-  #   with:
-  #     base-tag: ${{ needs.config.outputs.base-tag }}
-  #     node-version: ${{ needs.config.outputs.node-version }}
-  #     name: ${{ matrix.name }}
-  #     api-url: ${{ matrix.api-url }}
-  #     spec-pattern: ${{ matrix.spec-pattern }}
-  #     test-profile: a11y
+      project: ${{ matrix.project }}
+      shard: ${{ matrix.shard }}
+      report-name: ${{ matrix.report-name }}
+      test-profile: ${{ matrix.test-profile || 'acceptance' }}
+      api-url: ${{ matrix.api-url || 'localhost:55001/plone' }}
 
   backend-release:
     uses: ./.github/workflows/backend-release.yml
     needs:
         - config
-        - acceptance
-        - playwright-acceptance
-        # - a11y
+        - playwright
         - backend
     with:
       base-tag: ${{ needs.config.outputs.base-tag }}
@@ -164,9 +148,7 @@ jobs:
     uses: ./.github/workflows/frontend-release.yml
     needs:
         - config
-        - acceptance
-        - playwright-acceptance
-        # - a11y
+        - playwright
         - frontend
     with:
       base-tag: ${{ needs.config.outputs.base-tag }}
