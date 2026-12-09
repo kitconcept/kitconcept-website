@@ -2,16 +2,13 @@
 .settings/
 .vscode
 *~
-acceptance/cypress/videos/
 acceptance/node_modules
-acceptance/results/
+playwright/
 playwright-report/
 test-results/
 .storybook-build
 build
 core
-!cypress/tests/core/
-!cypress/tests/core/**
 node_modules
 results
 yarn.lock

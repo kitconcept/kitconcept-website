@@ -3,32 +3,53 @@ name: Playwright Acceptance Tests
 on:
   workflow_call:
     inputs:
+      base-tag:
+        required: true
+        type: string
       node-version:
         required: true
         type: string
-      image-name-prefix:
-        required: true
+      test-profile:
+        required: false
         type: string
-      image-tag:
-        required: true
+        default: acceptance
+      working-directory:
+        required: false
         type: string
-
-defaults:
-  run:
-    working-directory: ./frontend
+        default: ./frontend
+      project:
+        description: Playwright project to run (see frontend/playwright.config.ts)
+        required: false
+        type: string
+        default: chromium
+      shard:
+        description: Playwright shard, as "current/total"
+        required: false
+        type: string
+        default: "1/1"
+      api-url:
+        description: Backend URL to wait for before running the tests
+        required: false
+        type: string
+        default: localhost:55001/plone
+      report-name:
+        description: Name of the uploaded results artifact (unique per job)
+        required: false
+        type: string
+        default: playwright-report
 
 jobs:
-  playwright-acceptance:
-    name: Playwright Acceptance
+  playwright:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
-      - name: Load images
+      - name: Load images needed for acceptance tests
+        env:
+          BASE_TAG: ${{ inputs.base-tag }}
+          COMPOSE_PROFILES: ${{ inputs.test-profile }}
         run: |
-          docker pull ${{ inputs.image-name-prefix }}-acceptance:${{ inputs.image-tag }}
-          docker pull ${{ inputs.image-name-prefix }}-frontend:${{ inputs.image-tag }}
-          docker image ls -a
+          make ci-images-load
 
       - name: Use Node.js ${{ inputs.node-version }}
         uses: actions/setup-node@v7
@@ -40,7 +61,8 @@ jobs:
 
       - name: Get pnpm store directory
         shell: bash
-        run: echo "STORE_PATH=$(pnpm store path --silent)" >> "$GITHUB_ENV"
+        run: |
+          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
 
       - uses: actions/cache@v6
         name: Setup pnpm cache
@@ -51,34 +73,44 @@ jobs:
             ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
-        run: make install
+        shell: bash
+        run: |
+          make frontend-install
 
       - name: Install Playwright browsers
         run: pnpm exec playwright install --with-deps chromium
+        working-directory: ${{ inputs.working-directory }}
 
       - uses: JarvusInnovations/background-action@v2
         name: Start Servers
         with:
           run: |
-            docker run -i --net=host --rm --name=backend ${{ inputs.image-name-prefix }}-acceptance:${{ inputs.image-tag }} &
-            docker run -i --net=host --rm --name=frontend -e RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone ${{ inputs.image-name-prefix }}-frontend:${{ inputs.image-tag }} &
+            # Start only the services we need for acceptance tests
+            BASE_TAG=${{ inputs.base-tag }} COMPOSE_PROFILES=${{ inputs.test-profile }} make ci-containers-start &
+
           wait-on: |
-            http-get://localhost:55001/plone
+            http-get://${{ inputs.api-url }}
             http://localhost:3000
-          tail: true
+
+          tail: true # true = stderr,stdout
+          # This will allow you to monitor the progress live
+
           log-output-resume: stderr
+          # Eliminates previosuly output stderr log entries from post-run output
+
           wait-for: 10m
-          log-output: stderr,stdout
+
+          log-output: stderr,stdout # same as true
+
           log-output-if: failure
 
-      - name: Run Playwright acceptance tests
-        run: pnpm test:acceptance --reporter=list,html
+      - name: Run acceptance tests
+        run: pnpm exec playwright test --project=${{ inputs.project }} --shard=${{ inputs.shard }} --reporter=list,html
+        working-directory: ${{ inputs.working-directory }}
 
       - name: Upload Playwright artifacts
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-acceptance-report
-          path: |
-            frontend/playwright-report
-            frontend/acceptance/results
+          name: ${{ inputs.report-name }}
+          path: ./frontend/playwright/results

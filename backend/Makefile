@@ -159,6 +159,10 @@ build-image:  ## Build Docker Images
 acceptance-backend-start: ## Start backend acceptance server
 	ZSERVER_HOST=0.0.0.0 ZSERVER_PORT=55001 LISTEN_PORT=55001 $(BIN_FOLDER)/robot-server kitconcept.website.testing.ROBOT_TESTING
 
+.PHONY: acceptance-a11y-backend-start
+acceptance-a11y-backend-start: ## Start backend a11y acceptance server, with the example content
+	ZSERVER_HOST=0.0.0.0 ZSERVER_PORT=55001 LISTEN_PORT=55001 $(BIN_FOLDER)/robot-server kitconcept.website.testing.A11Y_TESTING
+
 .PHONY: acceptance-image-build
 acceptance-image-build:  ## Build Docker Images
 	@DOCKER_BUILDKIT=1 docker build . -t $(IMAGE_NAME_PREFIX)-backend-acceptance:$(IMAGE_TAG) -f Dockerfile.acceptance --build-arg KC_VERSION=$(KC_VERSION)

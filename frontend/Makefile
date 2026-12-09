@@ -27,9 +27,6 @@ ADDON_NAME='@kitconcept/website'
 IMAGE_NAME=ghcr.io/kitconcept/kitconcept-website-frontend
 IMAGE_TAG=latest
 VOLTO_VERSION = $(shell cat ./mrs.developer.json | python -c "import sys, json; print(json.load(sys.stdin)['core']['tag'])")
-CYPRESS_SPEC_PATTERN ?= $(CURRENT_DIR)/cypress/tests/**/*.cy.{js,jsx,ts,tsx}
-CYPRESS_EXCLUDE_SPEC_PATTERN ?= $(CURRENT_DIR)/cypress/tests/a11y/**/*.cy.{js,jsx,ts,tsx}
-CYPRESS_A11Y_SPEC_PATTERN ?= $(CURRENT_DIR)/cypress/tests/a11y/**/*.cy.{js,jsx,ts,tsx}
 
 .PHONY: help
 help: ## Show this help
@@ -123,51 +120,51 @@ storybook-build: ## Build Storybook
 	mkdir -p $(CURRENT_DIR)/.storybook-build
 	pnpm run build-storybook -o $(CURRENT_DIR)/.storybook-build
 
-## Acceptance
+## Acceptance (Playwright)
+# The backend the acceptance frontend talks to, and the URL the tests open.
+ACCEPTANCE_INTERNAL_API_PATH ?= http://127.0.0.1:55001/plone
+FRONTEND_URL ?= http://localhost:3000
+
 .PHONY: acceptance-frontend-dev-start
 acceptance-frontend-dev-start: ## Start acceptance frontend in development mode
-	RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone NODE_OPTIONS=--dns-result-order=ipv4first pnpm start
+	RAZZLE_INTERNAL_API_PATH=$(ACCEPTANCE_INTERNAL_API_PATH) RAZZLE_API_PATH=$(FRONTEND_URL) NODE_OPTIONS=--dns-result-order=ipv4first pnpm start
 
 .PHONY: acceptance-frontend-prod-start
 acceptance-frontend-prod-start: ## Start acceptance frontend in production mode
-	RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm build && pnpm start:prod
+	RAZZLE_INTERNAL_API_PATH=$(ACCEPTANCE_INTERNAL_API_PATH) RAZZLE_API_PATH=$(FRONTEND_URL) pnpm build && RAZZLE_INTERNAL_API_PATH=$(ACCEPTANCE_INTERNAL_API_PATH) RAZZLE_API_PATH=$(FRONTEND_URL) pnpm start:prod
 
 .PHONY: acceptance-backend-start
-acceptance-backend-start: ## Start backend acceptance server
+acceptance-backend-start: ## Start backend acceptance server in a container
 	docker run -it --rm -p 55001:55001 $(DOCKER_IMAGE_ACCEPTANCE)
 
-.PHONY: ci-acceptance-backend-start
-ci-acceptance-backend-start: ## Start backend acceptance server in headless mode for CI
-	docker run -i --rm -p 55001:55001 $(DOCKER_IMAGE_ACCEPTANCE)
-
-.PHONY: acceptance-test
-acceptance-test: ## Start Cypress in interactive mode
-	pnpm --filter @plone/volto exec cypress open --config-file $(CURRENT_DIR)/cypress.config.js --config specPattern='$(CYPRESS_SPEC_PATTERN)',excludeSpecPattern='$(CYPRESS_EXCLUDE_SPEC_PATTERN)'
-
-## Playwright acceptance tests
 .PHONY: install-playwright
 install-playwright: ## Install the Playwright browsers used by the acceptance tests
 	pnpm exec playwright install --with-deps chromium
 
-.PHONY: acceptance-playwright-test
-acceptance-playwright-test: ## Start Playwright acceptance tests in interactive (UI) mode
-	pnpm exec playwright test --ui
-
-.PHONY: ci-acceptance-playwright-test
-ci-acceptance-playwright-test: ## Run Playwright acceptance tests in headless mode for CI
-	pnpm exec playwright test --reporter=list,html
+.PHONY: acceptance-test
+acceptance-test: ## Start the Playwright acceptance tests (website and VLT) in UI mode
+	pnpm exec playwright test --project chromium --project vlt --ui
 
 .PHONY: ci-acceptance-test
-ci-acceptance-test: ## Run cypress tests in headless mode for CI
-	pnpm --filter @plone/volto exec cypress run --config-file $(CURRENT_DIR)/cypress.config.js --config specPattern='$(CYPRESS_SPEC_PATTERN)',excludeSpecPattern='$(CYPRESS_EXCLUDE_SPEC_PATTERN)'
+ci-acceptance-test: ## Run the Playwright acceptance tests (website and VLT) headless
+	pnpm exec playwright test --project chromium --project vlt
+
+## A11y tests (Playwright)
+# The a11y backend: make -C backend acceptance-a11y-backend-start, or the
+# `a11y` compose profile (port 8080).
+A11Y_INTERNAL_API_PATH ?= http://127.0.0.1:55001/plone
+
+.PHONY: acceptance-a11y-frontend-dev-start
+acceptance-a11y-frontend-dev-start: ## Start a11y acceptance frontend in dev mode
+	RAZZLE_INTERNAL_API_PATH=$(A11Y_INTERNAL_API_PATH) RAZZLE_API_PATH=$(FRONTEND_URL) NODE_OPTIONS=--dns-result-order=ipv4first pnpm start
 
 .PHONY: acceptance-a11y-test
-acceptance-a11y-test: ## Start a11y Cypress in interactive mode
-	CYPRESS_a11y=1 CYPRESS_API_PATH=http://localhost:8080/plone pnpm --filter @plone/volto exec cypress open --config-file $(CURRENT_DIR)/cypress.config.js --config specPattern='$(CYPRESS_A11Y_SPEC_PATTERN)'
+acceptance-a11y-test: ## Open the a11y Playwright tests of the example content (UI mode)
+	pnpm exec playwright test --project a11y --ui
 
 .PHONY: ci-acceptance-a11y-test
-ci-acceptance-a11y-test: ## Run a11y cypress tests in headless mode for CI
-	CYPRESS_a11y=1 CYPRESS_API_PATH=http://localhost:8080/plone pnpm --filter @plone/volto exec cypress run --config-file $(CURRENT_DIR)/cypress.config.js --config specPattern='$(CYPRESS_A11Y_SPEC_PATTERN)'
+ci-acceptance-a11y-test: ## Run the a11y Playwright tests of the example content
+	pnpm exec playwright test --project a11y
 
 .PHONY: build-image
 build-image:  ## Build Docker Image
