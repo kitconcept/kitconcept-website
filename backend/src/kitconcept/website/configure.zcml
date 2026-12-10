@@ -22,5 +22,11 @@
   <include file="profiles.zcml" />
 
   <include package=".controlpanels" />
+  <include package=".services" />
+
+  <!-- Schema.org (JSON-LD) mappers -->
+  <adapter factory=".mapper.BaseMapper" />
+  <adapter factory=".mapper.NewsArticleMapper" />
+  <adapter factory=".mapper.EventMapper" />
 
 </configure>

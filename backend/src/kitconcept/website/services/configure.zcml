@@ -1,0 +1,21 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:cache="http://namespaces.zope.org/cache"
+    xmlns:plone="http://namespaces.plone.org/plone"
+    xmlns:zcml="http://namespaces.zope.org/zcml"
+    >
+
+  <adapter
+      factory=".jsonld.JsonLd"
+      name="jsonld"
+      />
+
+  <plone:service
+      method="GET"
+      factory=".jsonld.JsonLdGet"
+      for="zope.interface.Interface"
+      permission="zope2.View"
+      name="@jsonld"
+      />
+
+</configure>
