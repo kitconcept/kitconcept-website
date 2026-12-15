@@ -1,3 +1,13 @@
+## 2.4.0 (2026-12-15)
+
+### Feature
+
+- Add API expander & app extra to render script element with JSON-LD representation of the item. @jnptk 
+
+### Test
+
+- Replace the Cypress acceptance tests with Playwright: run volto-light-theme's Playwright suite (its shared `common/` tests included) as the `vlt` project, port the website-only specs, and check the example content for accessibility in a new `a11y` project. Update volto-light-theme to 8.2.1. @sneridagh 
+
 ## 2.3.0 (2026-11-27)
 
 ### Feature

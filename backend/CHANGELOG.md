@@ -2,6 +2,23 @@
 
 <!-- towncrier release notes start -->
 
+## 2.4.0 (2026-12-15)
+
+
+### Feature
+
+- Add `@jsonld` endpoint and expander serving schema.org JSON-LD for News Items (`NewsArticle`) and Events (`Event`). @jnptk 
+
+
+### Bugfix
+
+- Update to kitconcept.core 2.2.2 and Plone 6.2.4. Includes security fixes. @davisagli 
+
+
+### Internal
+
+- Add `make acceptance-a11y-backend-start`, which starts the acceptance backend with the example content for the Playwright accessibility tests. @sneridagh 
+
 ## 2.3.0 (2026-11-27)
 
 
