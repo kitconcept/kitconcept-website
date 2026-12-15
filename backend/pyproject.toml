@@ -33,6 +33,7 @@ dependencies = [
     "python-dateutil",
     "kitconcept.contactblock==1.0.0a5",
     "kitconcept.maintenancebanner==1.0.0a3",
+    "rss-provider==1.1.0",
 ]
 
 [dependency-groups]

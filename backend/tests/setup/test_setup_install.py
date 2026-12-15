@@ -25,3 +25,9 @@ class TestSetupInstall:
         from kitconcept.maintenancebanner.interfaces import IBrowserLayer
 
         assert IBrowserLayer in browser_layers
+
+    def test_rss_provider_browserlayer(self, browser_layers):
+        """The rss_provider profile dependency is installed."""
+        from rss_provider.interfaces import IRssProviderLayer
+
+        assert IRssProviderLayer in browser_layers

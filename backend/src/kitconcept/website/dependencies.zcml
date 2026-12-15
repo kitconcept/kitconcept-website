@@ -9,5 +9,6 @@
   <include package="kitconcept.contactblock" />
   <include package="kitconcept.maintenancebanner" />
   <include package="kitconcept.seo" />
+  <include package="rss_provider" />
 
 </configure>

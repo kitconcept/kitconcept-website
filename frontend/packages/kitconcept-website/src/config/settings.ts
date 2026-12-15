@@ -20,6 +20,14 @@ export default function install(config: ConfigType) {
   config.settings.siteHeader = true;
   config.settings.siteLabel = 'Site';
 
+  // RSS feeds (@plone-collective/volto-rss-provider): advertise the feed of
+  // every content with a listing block (served at `<path>/rss.xml`) with a
+  // `<link rel="alternate" type="application/rss+xml">` in the page head.
+  config.settings.rssFeed = {
+    ...config.settings.rssFeed,
+    autoDiscovery: true,
+  };
+
   // expand JSON-LD with every content request
   config.settings.apiExpanders = [
     ...config.settings.apiExpanders,
