@@ -64,6 +64,7 @@
     "@plonegovbr/volto-social-media",
     "@plone/volto-form-block",
     "@plone-collective/volto-image-editor",
+    "@plone-collective/volto-rss-provider",
     "@kitconcept/volto-timeline-block",
     "@kitconcept/volto-light-theme",
     "@kitconcept/core"
@@ -89,7 +90,8 @@
     "@kitconcept/volto-timeline-block": "workspace:*",
     "@plonegovbr/volto-social-media": "^3.1.0",
     "@plone/volto-form-block": "^1.0.0-alpha.3",
-    "@plone-collective/volto-image-editor": "1.0.1"
+    "@plone-collective/volto-image-editor": "1.0.1",
+    "@plone-collective/volto-rss-provider": "2.0.0"
   },
   "volto_version": "19.7.0"
 }

@@ -1,0 +1,1 @@
+Add acceptance tests for RSS feeds: `<path>/rss.xml` of pages with a listing block, autodiscovery, anonymous access and the truncation of the `rss_feed` content type. @jnptk

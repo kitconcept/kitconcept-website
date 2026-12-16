@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <metadata>
-  <version>20261030001</version>
+  <version>20261215001</version>
   <dependencies>
     <!-- <dependency>kitconcept.solr:default</dependency> -->
     <dependency>profile-kitconcept.contactblock:default</dependency>
     <dependency>profile-kitconcept.maintenancebanner:default</dependency>
     <dependency>profile-kitconcept.seo:default</dependency>
     <dependency>profile-plone.app.iterate:default</dependency>
+    <dependency>profile-rss_provider:default</dependency>
   </dependencies>
 </metadata>
