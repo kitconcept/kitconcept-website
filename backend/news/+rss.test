@@ -1,0 +1,1 @@
+Add tests for the `rss_feed` content type and the upgrade step that installs rss_provider. @jnptk
