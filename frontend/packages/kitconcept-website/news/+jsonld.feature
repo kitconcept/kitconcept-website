@@ -1,1 +1,0 @@
-Add API expander & app extra to render script element with JSON-LD representation of the item. @jnptk

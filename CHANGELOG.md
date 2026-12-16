@@ -1,6 +1,53 @@
 # Changelog
 
 <!-- towncrier release notes start -->
+## 2.4.0 (2026-12-15)
+
+### Backend
+
+
+#### Feature
+
+- Add `@jsonld` endpoint and expander serving schema.org JSON-LD for News Items (`NewsArticle`) and Events (`Event`). @jnptk 
+
+
+#### Bugfix
+
+- Update to kitconcept.core 2.2.2 and Plone 6.2.4. Includes security fixes. @davisagli 
+
+
+#### Internal
+
+- Add `make acceptance-a11y-backend-start`, which starts the acceptance backend with the example content for the Playwright accessibility tests. @sneridagh 
+
+
+
+### Frontend
+
+#### Feature
+
+- Add API expander & app extra to render script element with JSON-LD representation of the item. @jnptk 
+
+#### Test
+
+- Replace the Cypress acceptance tests with Playwright: run volto-light-theme's Playwright suite (its shared `common/` tests included) as the `vlt` project, port the website-only specs, and check the example content for accessibility in a new `a11y` project. Update volto-light-theme to 8.2.1. @sneridagh 
+
+
+
+### Project
+
+
+#### Internal
+
+- Run the acceptance tests on Playwright only in CI: the website, its example content (a11y) and volto-light-theme's suite (in four shards). Remove the Cypress workflow. @sneridagh 
+
+
+#### Documentation
+
+- Added how-to guide for adding a schema.org mapper for a custom content type. @jnptk 
+
+
+
 ## 2.3.0 (2026-11-27)
 
 ### Backend
