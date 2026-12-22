@@ -1527,7 +1527,7 @@ wheels = [
 
 [[package]]
 name = "kitconcept-voltolighttheme"
-version = "8.2.0"
+version = "8.3.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "plone-api" },
@@ -1536,9 +1536,9 @@ dependencies = [
     { name = "plonegovbr-socialmedia" },
     { name = "products-cmfplone" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/df/10/4d47d19dc1ac0fa5d275ce47fd74a0d476fd1f90c9dec7b27971198fd755/kitconcept_voltolighttheme-8.2.0.tar.gz", hash = "sha256:033ba38584a63bbfd26c6d6030a3c3801ce33ae60f27ec3a7f6fc7c647b4ea4e", size = 1366430, upload-time = "2026-11-27T13:00:46.879Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/00/69/52f51e736ea84da1431e5514a7a3870a7494022c1fff3822ba9bb3708a88/kitconcept_voltolighttheme-8.3.2.tar.gz", hash = "sha256:2289cd9444ff09f0c7619d320bf85c4b366123633a83a7eddc73ab1057391c37", size = 1367444, upload-time = "2026-12-22T12:23:19.773Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4a/7c/e1f18c97b8c157943512c5712cbe1ea25ced86d77df468dd36c7590fc4a3/kitconcept_voltolighttheme-8.2.0-py3-none-any.whl", hash = "sha256:d3c1db9f3fae20a3bba6d34c494f88591583f6fc56614a868f0a152718c004d4", size = 1435022, upload-time = "2026-11-27T13:00:42.31Z" },
+    { url = "https://files.pythonhosted.org/packages/ad/59/0505bbbbecc0c92fa75249d9256794ab28533b5b5b213192a288133a7fb9/kitconcept_voltolighttheme-8.3.2-py3-none-any.whl", hash = "sha256:e0263e3c4b30e8afd7a42e92fc4cf520035df7358794b85bb2648126f8d279c1", size = 1437432, upload-time = "2026-12-22T12:23:18.468Z" },
 ]
 
 [[package]]
