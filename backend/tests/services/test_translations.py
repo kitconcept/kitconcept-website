@@ -1,0 +1,29 @@
+from plone import api
+
+import pytest
+import transaction
+
+
+@pytest.fixture
+def contents(functional_portal):
+    with api.env.adopt_roles(["Manager"]):
+        subsite = api.content.create(
+            container=functional_portal, type="Subsite", id="a-subsite", title="Subsite"
+        )
+        page = api.content.create(
+            container=subsite, type="Document", id="a-page", title="A Page"
+        )
+        for obj in (subsite, page):
+            api.content.transition(obj=obj, transition="publish")
+    transaction.commit()
+
+
+class TestTranslationsNotMultilingual:
+    """Volto expands the translations also on sites that are not multilingual."""
+
+    @pytest.mark.parametrize("path", ["/a-subsite", "/a-subsite/a-page"])
+    def test_expand(self, contents, anon_request, path):
+        resp = anon_request.get(f"{path}?expand=translations")
+        assert resp.status_code == 200
+        translations = resp.json()["@components"]["translations"]
+        assert list(translations) == ["@id"]
