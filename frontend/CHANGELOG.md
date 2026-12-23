@@ -1,3 +1,18 @@
+## 2.5.0 (2026-12-23)
+
+### Feature
+
+- - Update to volto-light-theme 8.3.2. Add the `@kitconcept/volto-infobox-block` add-on (1.0.0-alpha.1). Fixes the header, navigation, footer and logo briefly falling back to their default look, and the page shifting while logged in, when going from non-content routes to content routes. @sneridagh 
+- Update to Volto 19.9.0. Move the frontend to pnpm 12 and `@plone/pnpm-plugin-volto`, and the unit tests to Vitest 4. @sneridagh 
+
+### Bugfix
+
+- Fix the menu of a select in a modal closing right after opening it, if the select was partly outside of the visible part of the modal. @sneridagh 
+
+### Internal
+
+- - Update add-ons to match volto-light-theme 8.3.2: volto-heading-block 2.6.1, volto-highlight-block 5.4.0 and `@eeacms/volto-accordion-block` 14.1.0. @sneridagh 
+
 ## 2.4.0 (2026-12-15)
 
 ### Feature

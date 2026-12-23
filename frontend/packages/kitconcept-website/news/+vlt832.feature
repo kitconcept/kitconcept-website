@@ -1,1 +1,0 @@
-- Update to volto-light-theme 8.3.2. Add the `@kitconcept/volto-infobox-block` add-on (1.0.0-alpha.1). Fixes the header, navigation, footer and logo briefly falling back to their default look, and the page shifting while logged in, when going from non-content routes to content routes. @sneridagh

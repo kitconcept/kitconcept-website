@@ -2,6 +2,18 @@
 
 <!-- towncrier release notes start -->
 
+## 2.5.0 (2026-12-23)
+
+
+### Bugfix
+
+- Fix the server error of the `translations` expander in a Subsite and its content when the site is not multilingual. Volto 19.9.0 requests it on every site. @sneridagh 
+
+
+### Internal
+
+- - Update to kitconcept.voltolighttheme 8.3.2. @sneridagh 
+
 ## 2.4.0 (2026-12-15)
 
 

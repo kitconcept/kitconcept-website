@@ -1,1 +1,0 @@
-Fix the menu of a select in a modal closing right after opening it, if the select was partly outside of the visible part of the modal. @sneridagh
