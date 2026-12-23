@@ -18,4 +18,9 @@
       name="@jsonld"
       />
 
+  <adapter
+      factory=".translations.Translations"
+      name="translations"
+      />
+
 </configure>

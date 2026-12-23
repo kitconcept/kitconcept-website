@@ -3,3 +3,42 @@ packages:
   - 'core/packages/*'
   - 'packages/kitconcept-website'
   - 'packages/**/packages/*'
+
+# Shared pnpm settings of Volto (overrides, allowBuilds, publicHoistPattern).
+# The settings below add to them. Keep its version in line with Volto's.
+configDependencies:
+  '@plone/pnpm-plugin-volto': ^19.9.0
+
+minimumReleaseAgeExclude:
+  - '@plone/pnpm-plugin-volto'
+
+overrides:
+  '@kitconcept/core': 'workspace:*'
+  '@kitconcept/volto-light-theme': 'workspace:*'
+  '@kitconcept/volto-banner-block': 'workspace:*'
+  '@kitconcept/volto-bm3-compat': 'workspace:*'
+  '@kitconcept/volto-button-block': 'workspace:*'
+  '@kitconcept/volto-carousel-block': 'workspace:*'
+  '@kitconcept/volto-dsgvo-banner': 'workspace:*'
+  '@kitconcept/volto-heading-block': 'workspace:*'
+  '@kitconcept/volto-highlight-block': 'workspace:*'
+  '@kitconcept/volto-infobox-block': 'workspace:*'
+  '@kitconcept/volto-introduction-block': 'workspace:*'
+  '@kitconcept/volto-logos-block': 'workspace:*'
+  '@kitconcept/volto-separator-block': 'workspace:*'
+  '@kitconcept/volto-slider-block': 'workspace:*'
+  '@kitconcept/volto-contact-block': 'workspace:*'
+  '@kitconcept/volto-timeline-block': 'workspace:*'
+  '@kitconcept/volto-maintenance-banner': 'workspace:*'
+
+allowBuilds:
+  # Only used by add-ons' own tests, which do not run here: skip its binary download.
+  cypress: false
+  full-icu: true
+  sharp: true
+  why: false
+
+publicHoistPattern:
+  - '*playwright*'
+  - '*process*'
+  - '*parcel*'

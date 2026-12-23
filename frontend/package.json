@@ -44,42 +44,5 @@
   "devDependencies": {
     "mrs-developer": "^2.2.0"
   },
-  "pnpm": {
-    "overrides": {
-      "@pmmmwh/react-refresh-webpack-plugin": "^0.5.15",
-      "react-refresh": "^0.14.2",
-      "@kitconcept/core": "workspace:*",
-      "@kitconcept/volto-light-theme": "workspace:*",
-      "@kitconcept/volto-banner-block": "workspace:*",
-      "@kitconcept/volto-bm3-compat": "workspace:*",
-      "@kitconcept/volto-button-block": "workspace:*",
-      "@kitconcept/volto-carousel-block": "workspace:*",
-      "@kitconcept/volto-dsgvo-banner": "workspace:*",
-      "@kitconcept/volto-heading-block": "workspace:*",
-      "@kitconcept/volto-highlight-block": "workspace:*",
-      "@kitconcept/volto-infobox-block": "workspace:*",
-      "@kitconcept/volto-introduction-block": "workspace:*",
-      "@kitconcept/volto-logos-block": "workspace:*",
-      "@kitconcept/volto-separator-block": "workspace:*",
-      "@kitconcept/volto-slider-block": "workspace:*",
-      "@kitconcept/volto-contact-block": "workspace:*",
-      "@kitconcept/volto-timeline-block": "workspace:*",
-      "@kitconcept/volto-maintenance-banner": "workspace:*"
-    },
-    "ignoredBuiltDependencies": [
-      "@parcel/watcher",
-      "why"
-    ],
-    "onlyBuiltDependencies": [
-      "core-js",
-      "core-js-pure",
-      "es5-ext",
-      "esbuild",
-      "full-icu",
-      "lightningcss-cli",
-      "sharp",
-      "unrs-resolver"
-    ]
-  },
-  "packageManager": "pnpm@10.18.3"
+  "packageManager": "pnpm@12.30.1"
 }

@@ -43,7 +43,7 @@
     "playwright": "^1.65.1",
     "release-it": "^19.0.5",
     "typescript": "^5.7.3",
-    "vitest": "^3.1.2"
+    "vitest": "catalog:"
   },
   "addons": [
     "@eeacms/volto-accordion-block",
@@ -93,5 +93,5 @@
     "@plone/volto-form-block": "^1.0.0-alpha.3",
     "@plone-collective/volto-image-editor": "1.0.1"
   },
-  "volto_version": "19.7.0"
+  "volto_version": "19.9.0"
 }
