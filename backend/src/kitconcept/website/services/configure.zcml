@@ -18,6 +18,7 @@
       name="@jsonld"
       />
 
+  <!-- TODO: Remove with the next plone.restapi release, see translations.py -->
   <adapter
       factory=".translations.Translations"
       name="translations"

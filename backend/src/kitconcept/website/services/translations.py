@@ -7,6 +7,9 @@ from zope.component import adapter
 from zope.interface import implementer
 
 
+# TODO: Remove this adapter, and its registration in `configure.zcml`, once we use a
+# plone.restapi release with https://github.com/plone/plone.restapi/pull/2115
+# (10.3.1 does not have it). `test_override_is_still_needed` fails when that happens.
 @implementer(IExpandableElement)
 @adapter(ITranslatable, IBrowserLayer)
 class Translations(pam.Translations):
